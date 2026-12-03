@@ -19,3 +19,20 @@ Este documento deve ser preenchido **somente após execução real por outro alu
 **Parecer final:** PENDENTE
 
 Não declarar aprovação antecipadamente. Registrar problemas e correções encontrados.
+
+## Revisão cruzada concluída — 02/12/2026
+
+**Revisor:** José Cleber (@Josecleber)
+**Responsável:** PedroHen2004
+**Pull Request:** https://github.com/joaoepj2/sistemas-distribuidos-tempo-real/pull/69
+**Resultado:** APROVADO
+
+Foram verificados o funcionamento dos três contêineres,
+o balanceamento Round Robin, a continuidade do serviço
+com o servidor A parado e a recuperação após o reinício.
+
+O teste automatizado concluiu com a mensagem:
+[APROVADO] Balanceamento, falha e recuperacao validados.
+
+O parecer e a aprovação foram registrados no PR #69
+pela conta Josecleber.

@@ -1,26 +1,32 @@
-﻿**********************
-Início da transcrição do Windows PowerShell
-Hora de início: 20261202232520
-Nome de Usuário: josecleber-NOTE\Jose Cleber
-Executar como Usuário: josecleber-NOTE\Jose Cleber
-Nome da Configuração: 
-Computador: JOSECLEBER-NOTE (Microsoft Windows NT 10.0.26200.0)
-Aplicativo Host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
-ID do Processo: 149156
-PSVersion: 5.1.26100.9818
-PSEdition: Desktop
-PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
-BuildVersion: 10.0.26100.9818
-CLRVersion: 4.0.30319.42000
-WSManStackVersion: 3.0
-PSRemotingProtocolVersion: 2.3
-SerializationVersion: 1.1.0.1
-**********************
-Transcrição iniciada, o arquivo de saída é C:\Users\Jose Cleber\Documents\nginx-teste-pedro.txt
-PS C:\Users\Jose Cleber\Documents\nginx-pedro-entrega\tutoriais\balanceamento\nginx> powershell -NoProfile -ExecutionPolicy Bypass -File .\teste.ps1
-
-PS C:\Users\Jose Cleber\Documents\nginx-pedro-entrega\tutoriais\balanceamento\nginx> Stop-Transcript
-**********************
-Fim da transcrição do Windows PowerShell
-Hora de término: 20261202232545
-**********************
+﻿[1/4] Inicializando balanceador e servidores...
+powershell :  Container sdtr-nginx-pedrohen2004-web-b-1 Recreate 
+No linha:1 caractere:1
++ powershell -NoProfile -ExecutionPolicy Bypass -File .\teste.ps1 2>&1  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container sdtr...b-b-1 Recreate :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container sdtr-nginx-pedrohen2004-web-a-1 Recreate 
+ Container sdtr-nginx-pedrohen2004-web-a-1 Recreated 
+ Container sdtr-nginx-pedrohen2004-web-b-1 Recreated 
+ Container sdtr-nginx-pedrohen2004-balanceador-1 Recreate 
+ Container sdtr-nginx-pedrohen2004-balanceador-1 Recreated 
+ Container sdtr-nginx-pedrohen2004-web-a-1 Starting 
+ Container sdtr-nginx-pedrohen2004-web-b-1 Starting 
+ Container sdtr-nginx-pedrohen2004-web-a-1 Started 
+ Container sdtr-nginx-pedrohen2004-web-b-1 Started 
+ Container sdtr-nginx-pedrohen2004-balanceador-1 Starting 
+ Container sdtr-nginx-pedrohen2004-balanceador-1 Started 
+[OK] Balanceamento demonstrado: B, A, B, A, B, A, B, A, B, A, B, A
+[2/4] Simulando falha do servidor A...
+ Container sdtr-nginx-pedrohen2004-web-a-1 Stopping 
+ Container sdtr-nginx-pedrohen2004-web-a-1 Stopped 
+[OK] Com A parado, 6/6 respostas vieram do B.
+[3/4] Reiniciando servidor A...
+ Container sdtr-nginx-pedrohen2004-web-a-1 Starting 
+ Container sdtr-nginx-pedrohen2004-web-a-1 Started 
+[OK] Balanceamento restaurado: B, A, B, A, B, A, B, A, B, A, B, A
+[4/4] Validando a configuracao Nginx...
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+[APROVADO] Balanceamento, falha e recuperacao validados.
